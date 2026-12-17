@@ -1,10 +1,18 @@
 {
   "name": "wamcp",
   "version": "0.1.0",
-  "mcpName": "io.github.OWNER/wamcp",
+  "mcpName": "io.github.tao-clstr/whatsapp-mcp",
   "description": "Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client: search chats, read and send messages. Runs on your own machine; your messages never leave it.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/tao-clstr/whatsapp-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tao-clstr/whatsapp-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tao-clstr/whatsapp-mcp/issues"
+  },
   "bin": {
     "wamcp": "dist/cli.js"
   },
@@ -26,20 +34,23 @@
     "prepublishOnly": "npm run build"
   },
   "keywords": [
-    "whatsapp",
-    "whatsapp-mcp",
-    "whatsapp-mcp-server",
+    "ai-agent",
+    "ai-agents",
+    "baileys",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "claude-desktop",
+    "cursor",
+    "local-first",
     "mcp",
+    "mcp-client",
     "mcp-server",
     "model-context-protocol",
-    "claude",
-    "claude-desktop",
-    "claude-code",
-    "cursor",
-    "chatgpt",
-    "baileys",
-    "ai-agent",
-    "local-first"
+    "whatsapp",
+    "whatsapp-baileys",
+    "whatsapp-mcp",
+    "whatsapp-mcp-server"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

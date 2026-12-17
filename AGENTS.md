@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for an AI agent that installs, uses or modifies this repository. Replace OWNER with the GitHub owner of the repository.
+Instructions for an AI agent that installs, uses or modifies this repository.
 
 ## What this repository does
 

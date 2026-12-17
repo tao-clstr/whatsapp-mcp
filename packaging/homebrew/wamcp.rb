@@ -8,7 +8,7 @@
 # The name "wamcp" is a working name and may change.
 class Wamcp < Formula
   desc "MCP server for your personal WhatsApp, running on your own machine"
-  homepage "https://github.com/OWNER/wamcp"
+  homepage "https://github.com/tao-clstr/whatsapp-mcp"
   url "https://registry.npmjs.org/wamcp/-/wamcp-0.1.0.tgz"
   sha256 "PLACEHOLDER"
   license "MIT"

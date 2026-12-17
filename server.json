@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.OWNER/wamcp",
+  "name": "io.github.tao-clstr/whatsapp-mcp",
   "title": "wamcp",
   "description": "Connect WhatsApp to Claude and any MCP client: search, read, send. Runs on your machine.",
-  "websiteUrl": "https://github.com/OWNER/wamcp",
+  "websiteUrl": "https://github.com/tao-clstr/whatsapp-mcp",
   "repository": {
-    "url": "https://github.com/OWNER/wamcp",
+    "url": "https://github.com/tao-clstr/whatsapp-mcp",
     "source": "github"
   },
   "version": "0.1.0",

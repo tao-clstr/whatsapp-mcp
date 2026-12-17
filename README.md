@@ -1,20 +1,12 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="wamcp: your WhatsApp, available to your AI" src="assets/banner-light.svg" width="100%">
-  </picture>
-</p>
+# WhatsApp MCP server: connect WhatsApp to Claude, Cursor and ChatGPT
 
 <p align="center"><strong>Connect WhatsApp to Claude. Everything stays on your machine.</strong></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/OWNER/wamcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/OWNER/wamcp/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://www.npmjs.com/package/wamcp"><img alt="npm version" src="https://img.shields.io/npm/v/wamcp.svg"></a>
-  <a href="https://www.npmjs.com/package/wamcp"><img alt="npm downloads" src="https://img.shields.io/npm/dm/wamcp.svg"></a>
-  <a href="https://github.com/OWNER/wamcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/OWNER/wamcp?style=flat"></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.OWNER/wamcp"><img alt="MCP registry" src="https://img.shields.io/badge/MCP-registry-informational"></a>
+  <a href="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/tao-clstr/whatsapp-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/tao-clstr/whatsapp-mcp?style=flat"></a>
+  <a href="https://nodejs.org"><img alt="Node.js 22.13+" src="https://img.shields.io/badge/node-%3E%3D22.13-339933.svg"></a>
 </p>
 
 <p align="center">
@@ -28,14 +20,12 @@
 > [!WARNING]
 > This is not an official WhatsApp client. Linking your account by QR code can violate WhatsApp's Terms of Service, and account bans have been reported even at low message volume. Use a number you can do without, or accept the risk. This project reduces the exposure but cannot remove it: a read-only mode, a send rate limiter, and no bulk sending. Details in [Security & privacy](#security--privacy).
 
-**wamcp** connects your personal WhatsApp to Claude, Cursor, ChatGPT and any MCP client. It is a WhatsApp MCP server that runs on your own machine: your AI can search your chats, read messages, download media and, only when you confirm, send replies. One `npx` command installs it; no Go, no Python, no hosted service.
-
-<!-- demo: docs/demo.gif
-  Alt text: a Claude conversation where the user asks "What did Sam say about the flat viewing?", Claude searches the local WhatsApp database and answers with the message and its date.
-  Replace this comment with: ![wamcp demo](docs/demo.gif)
--->
+**wamcp** connects your personal WhatsApp to Claude, Cursor, ChatGPT and any MCP client. It is a WhatsApp MCP server that runs on your own machine: your AI can search your chats, read messages, download media and, only when you confirm, send replies. One `npx` command installs it; no Go, no Python, no hosted service. Because WhatsApp needs a live connection, the server only runs while a machine of yours is switched on (a Mac mini, a laptop, a home server): there is no free 24/7 option, and nothing is hosted for you. See [Always on?](#always-on).
 
 ## Quick start
+
+> [!NOTE]
+> The package is not published on npm yet, so `npx -y wamcp ...` below does not work until it is. Until then, run it from source: `git clone https://github.com/tao-clstr/whatsapp-mcp && cd whatsapp-mcp && npm ci && npm run build && node dist/cli.js setup`. Every `npx -y wamcp <command>` in this README is then `node dist/cli.js <command>`.
 
 ```sh
 npx -y wamcp setup
@@ -421,10 +411,10 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 
 ## Star History
 
-<a href="https://star-history.com/#OWNER/wamcp&Date">
+<a href="https://star-history.com/#tao-clstr/whatsapp-mcp&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=OWNER/wamcp&type=Date&theme=dark">
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=OWNER/wamcp&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=tao-clstr/whatsapp-mcp&type=Date&theme=dark">
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=tao-clstr/whatsapp-mcp&type=Date">
   </picture>
 </a>
 
@@ -432,10 +422,3 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 
 [MIT](LICENSE). WhatsApp is a trademark of Meta Platforms, Inc. This project is not affiliated with, endorsed by or connected to WhatsApp or Meta.
 
-## More from the series
-
-Local MCP servers that run on your own machine and keep your data there.
-
-- [icloud-mcp](https://github.com/OWNER/icloud-mcp): your iCloud, available to your AI.
-- [wamcp](https://github.com/OWNER/wamcp): your WhatsApp, available to your AI (this repository).
-- [apple-apps-mcp](https://github.com/OWNER/apple-apps-mcp): Notes, Reminders and Calendar on your Mac, available to your AI.

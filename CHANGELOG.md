@@ -25,5 +25,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Docker image and Compose file for personal self-hosting, `server.json` for the official MCP registry, Homebrew formula template.
 - Documentation: tunnel options for claude.ai (`docs/tunnels.md`), `SECURITY.md`, `CONTRIBUTING.md`.
 
-[Unreleased]: https://github.com/OWNER/wamcp/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/wamcp/releases/tag/v0.1.0
+[Unreleased]: https://github.com/tao-clstr/whatsapp-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/tao-clstr/whatsapp-mcp/releases/tag/v0.1.0
