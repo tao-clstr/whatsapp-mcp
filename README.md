@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="whatsapp-mcp banner: a 1970s risograph poster of a motorcycle courier whose satchel spills blank speech bubbles, riding between the words WHATSAPP and MCP, with the lines &quot;Connect WhatsApp to Claude&quot; and &quot;npx wamcp setup&quot;" src="docs/whatsapp-mcp-banner.png" width="100%">
+  <img alt="whatsapp-mcp banner: a 1970s risograph poster of a motorcycle courier whose satchel spills blank speech bubbles, riding between the words WHATSAPP and MCP, with the lines &quot;Connect WhatsApp to Claude&quot; and &quot;npx wamcp-server setup&quot;" src="docs/whatsapp-mcp-banner.png" width="100%">
 </p>
 
 # WhatsApp MCP server: connect WhatsApp to Claude, Cursor and ChatGPT
