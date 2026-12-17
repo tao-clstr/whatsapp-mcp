@@ -501,7 +501,8 @@ describe('the stdout stream', () => {
     expect(proc.stderr()).not.toContain('"jsonrpc"');
   }, 60_000);
 
-  it('exits with code 0 on SIGTERM and SIGINT, releasing its lock', async () => {
+  // Windows has no POSIX signals: child.kill() terminates the process without running its handlers.
+  it.skipIf(process.platform === 'win32')('exits with code 0 on SIGTERM and SIGINT, releasing its lock', async () => {
     for (const signal of ['SIGTERM', 'SIGINT'] as const) {
       const dir = tempDir('stdio-signal');
       const dataDir = path.join(dir, 'data');

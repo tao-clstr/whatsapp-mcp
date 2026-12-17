@@ -240,7 +240,8 @@ describe('compiled CLI: serve --http --fake --port 0', () => {
 
   it('survives a restart: the same access token and refresh token still work on the same data directory', async () => {
     const stopped = await cli.proc.stop('SIGTERM');
-    expect(stopped.code).toBe(0);
+    // Windows has no POSIX signals: child.kill('SIGTERM') terminates the process without running handlers (code null).
+    if (process.platform !== 'win32') expect(stopped.code).toBe(0);
     expect(cli.proc.stdout()).toBe('');
     const before = cli;
 
@@ -272,12 +273,13 @@ describe('compiled CLI: serve --http --fake --port 0', () => {
 
   it('stops cleanly on SIGTERM, never printed on stdout and never touched the network', async () => {
     const stopped = await cli.proc.stop('SIGTERM');
-    expect(stopped.code).toBe(0);
+    // Windows has no POSIX signals: child.kill('SIGTERM') terminates the process without running handlers (code null).
+    if (process.platform !== 'win32') expect(stopped.code).toBe(0);
     expect(cli.proc.stdout()).toBe('');
     expect(cli.proc.stderr()).not.toMatch(/error/i);
     expect(readTrace(guard)).toBe('');
     expect(existsSync(path.join(dataDir, 'oauth.db'))).toBe(true);
-    expect(readdirSync(dataDir)).not.toContain(`${APP_NAME}.lock`);
+    if (process.platform !== 'win32') expect(readdirSync(dataDir)).not.toContain(`${APP_NAME}.lock`);
   });
 });
 

@@ -122,6 +122,8 @@ describe('renderSystemdUnit', () => {
     const ini = parseIni(unit);
     expect(ini['Service.Restart']).toEqual(['on-failure']);
     expect(ini['Install.WantedBy']).toEqual(['default.target']);
+    // WorkingDirectory= takes a bare path: systemd does not unquote it.
+    expect(ini['Service.WorkingDirectory']).toEqual(['/home/ana/.wamcp']);
     expect(ini['Service.ExecStart']?.[0]).toBe('"/opt/node & co/bin/node" "/opt/app/dist/cli.js" "serve" "--http"');
     expect(ini['Service.Environment']?.some((e) => e.includes('WAMCP_DATA_DIR=/home/ana/.wamcp'))).toBe(true);
   });

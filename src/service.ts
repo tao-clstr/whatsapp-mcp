@@ -210,7 +210,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 ExecStart=${exec}
-WorkingDirectory=${systemdQuote(r.dataDir)}
+WorkingDirectory=${r.dataDir.replace(/%/g, '%%')}
 ${env}
 Restart=on-failure
 RestartSec=10
