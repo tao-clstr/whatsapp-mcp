@@ -6,6 +6,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/tao-clstr/whatsapp-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/tao-clstr/whatsapp-mcp?style=flat"></a>
+  <a href="https://glama.ai/mcp/servers/tao-clstr/whatsapp-mcp"><img alt="wamcp on Glama" src="https://glama.ai/mcp/servers/tao-clstr/whatsapp-mcp/badges/score.svg"></a>
   <a href="https://nodejs.org"><img alt="Node.js 22.13+" src="https://img.shields.io/badge/node-%3E%3D22.13-339933.svg"></a>
 </p>
 
