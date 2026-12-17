@@ -27,7 +27,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Readable, Writable } from 'node:stream';
 import { Readable as NodeReadable } from 'node:stream';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
@@ -176,7 +176,9 @@ export function readTrace(guard: Guard): string {
 function childEnv(dir: string, guard: Guard, extra: Record<string, string>): Record<string, string> {
   const home = path.join(dir, 'home');
   mkdirSync(home, { recursive: true });
-  return { PATH: process.env['PATH'] ?? '', HOME: home, E2E_TRACE_FILE: guard.trace, ...extra };
+  // Windows needs SystemRoot (and USERPROFILE for homedir()) for Node to start and resolve paths.
+  const win: Record<string, string> = process.platform === 'win32' ? { USERPROFILE: home, SystemRoot: process.env['SystemRoot'] ?? '' } : {};
+  return { PATH: process.env['PATH'] ?? '', HOME: home, ...win, E2E_TRACE_FILE: guard.trace, ...extra };
 }
 
 // -- raw CLI process ----------------------------------------------------------------
@@ -203,7 +205,7 @@ export function spawnCli(
   args: string[],
   opts: { dir: string; guard: Guard; env?: Record<string, string> },
 ): CliProcess {
-  const child = spawn(process.execPath, ['--import', opts.guard.file, cliJs, ...args], {
+  const child = spawn(process.execPath, ['--import', pathToFileURL(opts.guard.file).href, cliJs, ...args], {
     cwd: opts.dir,
     env: childEnv(opts.dir, opts.guard, opts.env ?? {}),
     stdio: ['pipe', 'pipe', 'pipe'],
@@ -278,7 +280,7 @@ export async function connectStdio(opts: {
   const dataDir = opts.dataDir ?? path.join(opts.dir, 'data');
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: ['--import', opts.guard.file, cliJs, 'serve', ...(opts.args ?? [])],
+    args: ['--import', pathToFileURL(opts.guard.file).href, cliJs, 'serve', ...(opts.args ?? [])],
     cwd: opts.dir,
     env: childEnv(opts.dir, opts.guard, { [`${ENV_PREFIX}DATA_DIR`]: dataDir, ...(opts.env ?? {}) }),
     stderr: 'pipe',

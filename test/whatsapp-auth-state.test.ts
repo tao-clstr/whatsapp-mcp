@@ -19,7 +19,7 @@ describe('useSqliteAuthState', () => {
   it('creates the database with owner-only permissions', async () => {
     const auth = await useSqliteAuthState(dir);
     auth.close();
-    expect(statSync(join(dir, 'auth.db')).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(join(dir, 'auth.db')).mode & 0o777).toBe(0o600);
   });
 
   it('round-trips creds with Buffers across a reopen', async () => {

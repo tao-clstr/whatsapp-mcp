@@ -2,7 +2,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { APP_NAME } from '../src/brand.js';
 import { run, type Io } from '../src/cli.js';
@@ -199,6 +199,9 @@ describe('link and logout with the simulated client', () => {
   });
 });
 
+// Windows wraps `npx` in `cmd /c` (GUI clients cannot run the .cmd shim directly).
+const npxCommand = process.platform === 'win32' ? 'cmd' : 'npx';
+
 describe('setup --yes', () => {
   const cursorFile = (home: string): string => path.join(home, '.cursor', 'mcp.json');
   const base = (home: string): Record<string, string> => ({ HOME: home, USERPROFILE: home, PATH: '', WAMCP_DATA_DIR: path.join(home, 'data') });
@@ -212,7 +215,7 @@ describe('setup --yes', () => {
     expect(r.code, r.err).toBe(0);
     const after = JSON.parse(readFileSync(cursorFile(home), 'utf8')) as typeof original & { mcpServers: Record<string, unknown> };
     expect(after.mcpServers['other']).toEqual(original.mcpServers.other);
-    expect(after.mcpServers[APP_NAME]).toMatchObject({ command: 'npx' });
+    expect(after.mcpServers[APP_NAME]).toMatchObject({ command: npxCommand });
     expect(after.theme).toBe('dark');
     expect(JSON.parse(readFileSync(`${cursorFile(home)}.bak`, 'utf8'))).toEqual(original);
     expect(r.out.trim().split('\n').pop()).toMatch(/^NEXT: /);
@@ -226,7 +229,7 @@ describe('setup --yes', () => {
     writeFileSync(cursorFile(home), JSON.stringify({ mcpServers: { [APP_NAME]: { command: 'old' }, keep: { command: 'k' } } }));
     await cli(['setup', '--yes', '--no-link', '--client', 'cursor'], base(home));
     const after = JSON.parse(readFileSync(cursorFile(home), 'utf8')) as { mcpServers: Record<string, { command: string }> };
-    expect(after.mcpServers[APP_NAME]?.command).toBe('npx');
+    expect(after.mcpServers[APP_NAME]?.command).toBe(npxCommand);
     expect(after.mcpServers['keep']?.command).toBe('k');
   });
 
@@ -239,7 +242,7 @@ describe('setup --yes', () => {
     expect(r.code, r.err).toBe(0);
     const after = JSON.parse(readFileSync(cursorFile(home), 'utf8')) as { mcpServers: Record<string, unknown> };
     expect(after.mcpServers['whatsapp']).toEqual(theirs);
-    expect(after.mcpServers[APP_NAME]).toMatchObject({ command: 'npx' });
+    expect(after.mcpServers[APP_NAME]).toMatchObject({ command: npxCommand });
   });
 
   it('leaves invalid JSON untouched and prints the block to paste', async () => {
@@ -342,8 +345,8 @@ export async function resolve(specifier, context, next) {
   async function serveOverStdio(args: string[], dir: string): Promise<{ lines: unknown[]; stderr: string; code: number | null; imported: string }> {
     const { file, trace } = hook(dir);
     writeFileSync(trace, '');
-    const child = spawn(process.execPath, ['--import', file, cliJs, 'serve', ...args], {
-      env: { PATH: process.env['PATH'] ?? '', WAMCP_DATA_DIR: path.join(dir, 'data'), TRACE_FILE: trace },
+    const child = spawn(process.execPath, ['--import', pathToFileURL(file).href, cliJs, 'serve', ...args], {
+      env: { PATH: process.env['PATH'] ?? '', ...(process.platform === 'win32' ? { SystemRoot: process.env['SystemRoot'] ?? '' } : {}), WAMCP_DATA_DIR: path.join(dir, 'data'), TRACE_FILE: trace },
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     let stdout = '';

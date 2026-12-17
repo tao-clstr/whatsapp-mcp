@@ -274,7 +274,7 @@ describe('token endpoint', () => {
     const bytes = readFileSync(file).toString('latin1');
     expect(bytes).not.toContain(tokens.access_token);
     expect(bytes).not.toContain(tokens.refresh_token);
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
   });
 
   it('refuses a wrong PKCE verifier', async () => {

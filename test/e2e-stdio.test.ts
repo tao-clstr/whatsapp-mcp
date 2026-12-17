@@ -264,7 +264,7 @@ describe('full scenario on the simulated account', () => {
     expect(file.path).toBe(path.join(mediaDir, 'D032-atlas-kickoff.pdf'));
     expect(existsSync(file.path)).toBe(true);
     expect(readFileSync(file.path).equals(DEMO_PDF)).toBe(true);
-    expect(statSync(file.path).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(file.path).mode & 0o777).toBe(0o600);
     expect(readdirSync(mediaDir)).toEqual(['D032-atlas-kickoff.pdf']);
 
     const image = await callTool(s.client, 'download_media', { chat: 'Weekend Hike', message_id: 'D025', mode: 'inline' });

@@ -97,7 +97,7 @@ describe('compiled CLI: serve --http --fake --port 0', () => {
     expect(cli.proc.stdout()).toBe('');
     const tokenFile = path.join(dataDir, 'owner-token');
     expect(readFileSync(tokenFile, 'utf8').trim()).toBe(cli.ownerToken);
-    expect(statSync(tokenFile).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(tokenFile).mode & 0o777).toBe(0o600);
   });
 
   it('answers /healthz and refuses /mcp without a token, pointing to the resource metadata', async () => {

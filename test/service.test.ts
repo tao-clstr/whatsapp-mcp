@@ -92,7 +92,7 @@ describe('renderLaunchAgentPlist', () => {
       writeFileSync(file, plist);
       const res = spawnSync('plutil', ['-lint', file], { encoding: 'utf8' });
       expect(res.stdout + res.stderr).toContain('OK');
-      expect(res.status).toBe(0);
+      expect(res.status, `${res.stdout}\n${res.stderr}`).toBe(0);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -142,7 +142,7 @@ describe('renderSystemdUnit', () => {
       const file = join(dir, SYSTEMD_UNIT_NAME);
       writeFileSync(file, renderSystemdUnit({ ...opts, nodePath: process.execPath, env: { WAMCP_PUBLIC_URL: 'https://wa.example.com' } }));
       const res = spawnSync('systemd-analyze', ['--user', 'verify', file], { encoding: 'utf8' });
-      expect(res.status).toBe(0);
+      expect(res.status, `${res.stdout}\n${res.stderr}`).toBe(0);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

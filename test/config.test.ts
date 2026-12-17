@@ -73,6 +73,10 @@ describe('loadConfig', () => {
     expect(config.mediaDir).toBe(join(homedir(), 'somewhere', 'media'));
   });
 
+  it.skipIf(process.platform !== 'win32')('expands ~\\ on Windows', () => {
+    expect(loadConfig({ WAMCP_DATA_DIR: '~\\somewhere' }).dataDir).toBe(join(homedir(), 'somewhere'));
+  });
+
   it('lets overrides win, and moves the media directory with an overridden data directory', () => {
     const config = loadConfig({ WAMCP_PORT: '1234', WAMCP_READ_ONLY: '1' }, { dataDir: tmp, port: 0, readOnly: false });
     expect(config.port).toBe(0);
@@ -119,7 +123,7 @@ describe('paths and directories', () => {
     for (const dir of [config.dataDir, authDir(config), config.mediaDir]) {
       expect(statSync(dir).isDirectory()).toBe(true);
     }
-    expect(statSync(config.dataDir).mode & 0o077).toBe(0);
+    if (process.platform !== 'win32') expect(statSync(config.dataDir).mode & 0o077).toBe(0);
   });
 });
 
@@ -134,7 +138,7 @@ describe('resolveOwnerToken', () => {
     const config = loadConfig({}, { dataDir: join(tmp, 'fresh') });
     const first = resolveOwnerToken(config);
     expect(first).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(statSync(ownerTokenPath(config)).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(ownerTokenPath(config)).mode & 0o777).toBe(0o600);
     expect(resolveOwnerToken(config)).toBe(first);
     expect(readFileSync(ownerTokenPath(config), 'utf8').trim()).toBe(first);
   });
@@ -143,7 +147,7 @@ describe('resolveOwnerToken', () => {
     const config = loadConfig({}, { dataDir: tmp });
     writeFileSync(ownerTokenPath(config), 'existing-token\n', { mode: 0o644 });
     expect(resolveOwnerToken(config)).toBe('existing-token');
-    expect(statSync(ownerTokenPath(config)).mode & 0o777).toBe(0o600);
+    if (process.platform !== 'win32') expect(statSync(ownerTokenPath(config)).mode & 0o777).toBe(0o600);
   });
 });
 

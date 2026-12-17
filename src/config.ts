@@ -14,7 +14,7 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 function expandHome(path: string): string {
   if (path === '~') return homedir();
-  if (path.startsWith('~/')) return join(homedir(), path.slice(2));
+  if (path.startsWith('~/') || path.startsWith('~\\')) return join(homedir(), path.slice(2));
   return path;
 }
 
