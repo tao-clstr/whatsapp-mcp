@@ -1,4 +1,4 @@
-# Optional. The normal way to use this project is `npx -y wamcp serve` on your own
+# Optional. The normal way to use this project is `npx -y wamcp-server serve` on your own
 # computer. Use Docker only if you already own a machine that stays on and you
 # want the server to live there: it is still YOUR machine and YOUR WhatsApp account.
 #

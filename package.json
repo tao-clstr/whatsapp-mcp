@@ -1,5 +1,5 @@
 {
-  "name": "wamcp",
+  "name": "wamcp-server",
   "version": "0.1.0",
   "mcpName": "io.github.tao-clstr/whatsapp-mcp",
   "description": "Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client: search chats, read and send messages. Runs on your own machine; your messages never leave it.",

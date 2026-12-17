@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Optional image for people who already run a machine of their own. The normal install is `npx -y wamcp serve`.
+# Optional image for people who already run a machine of their own. The normal install is `npx -y wamcp-server serve`.
 # One container serves ONE person's WhatsApp session, never several.
 # Put it behind your own TLS tunnel or reverse proxy (see docs/tunnels.md).
 

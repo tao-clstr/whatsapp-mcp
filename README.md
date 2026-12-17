@@ -11,6 +11,8 @@
   <a href="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tao-clstr/whatsapp-mcp/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/tao-clstr/whatsapp-mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/tao-clstr/whatsapp-mcp?style=flat"></a>
   <a href="https://glama.ai/mcp/servers/tao-clstr/whatsapp-mcp"><img alt="wamcp on Glama" src="https://glama.ai/mcp/servers/tao-clstr/whatsapp-mcp/badges/score.svg"></a>
+  <a href="https://www.npmjs.com/package/wamcp-server"><img alt="npm version" src="https://img.shields.io/npm/v/wamcp-server.svg"></a>
+  <a href="https://www.npmjs.com/package/wamcp-server"><img alt="npm downloads" src="https://img.shields.io/npm/dm/wamcp-server.svg"></a>
   <a href="https://nodejs.org"><img alt="Node.js 22.13+" src="https://img.shields.io/badge/node-%3E%3D22.13-339933.svg"></a>
 </p>
 
@@ -29,11 +31,8 @@
 
 ## Quick start
 
-> [!NOTE]
-> The package is not published on npm yet, so `npx -y wamcp ...` below does not work until it is. Until then, run it from source: `git clone https://github.com/tao-clstr/whatsapp-mcp && cd whatsapp-mcp && npm ci && npm run build && node dist/cli.js setup`. Every `npx -y wamcp <command>` in this README is then `node dist/cli.js <command>`.
-
 ```sh
-npx -y wamcp setup
+npx -y wamcp-server setup
 ```
 
 Requires Node.js 22.13 or newer. The command creates a private data folder (`~/.wamcp`), prints a QR code in your terminal and serves a local link page at `http://127.0.0.1:3939/link` (sign in with the owner token the command points to).
@@ -42,17 +41,17 @@ Requires Node.js 22.13 or newer. The command creates a private data folder (`~/.
 2. Scan the QR code.
 3. Wait while the history syncs. The command prints the number of chats and messages it stored, then prints a ready-to-paste configuration block for each MCP client and exits.
 
-Paste the block for your client (see [Clients](#clients)), restart the client, and ask a question. If you only want the configuration blocks again: `npx -y wamcp config`.
+Paste the block for your client (see [Clients](#clients)), restart the client, and ask a question. If you only want the configuration blocks again: `npx -y wamcp-server config`.
 
 **Letting your AI agent install it.** An agent can run the whole setup without questions:
 
 ```sh
-npx -y wamcp setup --yes
+npx -y wamcp-server setup --yes
 ```
 
-It registers the server in the MCP clients it finds on the machine (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf), then shows the QR code. **The one step only a human can do is scanning that QR code with the phone** (Settings > Linked devices > Link a device); the command waits 180 seconds for it. Options: `--client <name|all|auto>` (default `auto`, the clients found), `--no-link` (write the client configuration only), `--dry-run` (show what would change, write nothing), `--qr-timeout <seconds>`. Existing client configuration is kept: only the `wamcp` entry is added or replaced, a `.bak` copy is made first, and a file that is not valid JSON is left untouched with the block printed instead. Exit codes: `0` done, `2` QR not scanned in time (run `npx -y wamcp link` and scan), `1` error. The last line starts with `NEXT:` and says what is left. See [AGENTS.md](AGENTS.md).
+It registers the server in the MCP clients it finds on the machine (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf), then shows the QR code. **The one step only a human can do is scanning that QR code with the phone** (Settings > Linked devices > Link a device); the command waits 180 seconds for it. Options: `--client <name|all|auto>` (default `auto`, the clients found), `--no-link` (write the client configuration only), `--dry-run` (show what would change, write nothing), `--qr-timeout <seconds>`. Existing client configuration is kept: only the `wamcp` entry is added or replaced, a `.bak` copy is made first, and a file that is not valid JSON is left untouched with the block printed instead. Exit codes: `0` done, `2` QR not scanned in time (run `npx -y wamcp-server link` and scan), `1` error. The last line starts with `NEXT:` and says what is left. See [AGENTS.md](AGENTS.md).
 
-Want to try the tools first, with no account? `npx -y wamcp serve --fake` runs the server on simulated demo data.
+Want to try the tools first, with no account? `npx -y wamcp-server serve --fake` runs the server on simulated demo data.
 
 ## What you can ask
 
@@ -96,7 +95,7 @@ In [read-only mode](#read-only-mode), `send_message`, `send_file`, `send_voice_m
 
 ## Clients
 
-`wamcp` runs as a local stdio server, launched by your client with `npx -y wamcp serve`. The one exception is claude.ai, which needs HTTP and a tunnel. `npx -y wamcp config` prints every block below with your options filled in.
+`wamcp` runs as a local stdio server, launched by your client with `npx -y wamcp-server serve`. The one exception is claude.ai, which needs HTTP and a tunnel. `npx -y wamcp-server config` prints every block below with your options filled in.
 
 <details>
 <summary><strong>Claude Desktop</strong></summary>
@@ -110,7 +109,7 @@ macOS and Linux:
   "mcpServers": {
     "wamcp": {
       "command": "npx",
-      "args": ["-y", "wamcp", "serve"]
+      "args": ["-y", "wamcp-server", "serve"]
     }
   }
 }
@@ -123,7 +122,7 @@ Windows (GUI clients cannot launch `npx` directly, so it goes through `cmd`):
   "mcpServers": {
     "wamcp": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "wamcp", "serve"]
+      "args": ["/c", "npx", "-y", "wamcp-server", "serve"]
     }
   }
 }
@@ -136,7 +135,7 @@ To set options, add an `env` object, for example read-only mode and a send folde
   "mcpServers": {
     "wamcp": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "wamcp", "serve"],
+      "args": ["/c", "npx", "-y", "wamcp-server", "serve"],
       "env": {
         "WAMCP_READ_ONLY": "1",
         "WAMCP_SEND_DIR": "C:\\Users\\you\\wamcp-outbox"
@@ -152,17 +151,17 @@ To set options, add an `env` object, for example read-only mode and a send folde
 <summary><strong>Claude Code</strong></summary>
 
 ```sh
-claude mcp add wamcp -- npx -y wamcp serve
+claude mcp add wamcp -- npx -y wamcp-server serve
 ```
 
-Read-only variant: `claude mcp add wamcp -e WAMCP_READ_ONLY=1 -- npx -y wamcp serve`. On native Windows, use `claude mcp add wamcp -- cmd /c npx -y wamcp serve`.
+Read-only variant: `claude mcp add wamcp -e WAMCP_READ_ONLY=1 -- npx -y wamcp-server serve`. On native Windows, use `claude mcp add wamcp -- cmd /c npx -y wamcp-server serve`.
 
 </details>
 
 <details>
 <summary><strong>Cursor</strong></summary>
 
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=wamcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIndhbWNwIiwic2VydmUiXX0=)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=wamcp&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIndhbWNwLXNlcnZlciIsInNlcnZlIl19)
 
 Or edit `~/.cursor/mcp.json` (Windows: `%USERPROFILE%\.cursor\mcp.json`):
 
@@ -171,7 +170,7 @@ Or edit `~/.cursor/mcp.json` (Windows: `%USERPROFILE%\.cursor\mcp.json`):
   "mcpServers": {
     "wamcp": {
       "command": "npx",
-      "args": ["-y", "wamcp", "serve"]
+      "args": ["-y", "wamcp-server", "serve"]
     }
   }
 }
@@ -184,7 +183,7 @@ Tool schemas only use plain types (strings, numbers, booleans, enums, optional f
 <details>
 <summary><strong>VS Code</strong></summary>
 
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_wamcp-0098FF?logo=visualstudiocode&logoColor=white)](vscode:mcp/install?%7B%22name%22%3A%22wamcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22wamcp%22%2C%22serve%22%5D%7D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_wamcp-0098FF?logo=visualstudiocode&logoColor=white)](vscode:mcp/install?%7B%22name%22%3A%22wamcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22wamcp-server%22%2C%22serve%22%5D%7D)
 
 Or add this to `.vscode/mcp.json` in your workspace (or run **MCP: Open User Configuration**). VS Code uses `servers`, not `mcpServers`:
 
@@ -194,7 +193,7 @@ Or add this to `.vscode/mcp.json` in your workspace (or run **MCP: Open User Con
     "wamcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "wamcp", "serve"]
+      "args": ["-y", "wamcp-server", "serve"]
     }
   }
 }
@@ -206,7 +205,7 @@ Or add this to `.vscode/mcp.json` in your workspace (or run **MCP: Open User Con
 <summary><strong>Codex</strong></summary>
 
 ```sh
-codex mcp add wamcp -- npx -y wamcp serve
+codex mcp add wamcp -- npx -y wamcp-server serve
 ```
 
 Or add this to `~/.codex/config.toml`:
@@ -214,7 +213,7 @@ Or add this to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.wamcp]
 command = "npx"
-args = ["-y", "wamcp", "serve"]
+args = ["-y", "wamcp-server", "serve"]
 ```
 
 </details>
@@ -228,7 +227,7 @@ claude.ai connects from Anthropic's servers, so it needs an HTTPS URL that reach
 2. Start the server in HTTP mode with your public URL:
 
    ```sh
-   WAMCP_PUBLIC_URL=https://your-name.your-tailnet.ts.net npx -y wamcp serve --http
+   WAMCP_PUBLIC_URL=https://your-name.your-tailnet.ts.net npx -y wamcp-server serve --http
    ```
 
 3. In claude.ai, open **Settings > Connectors**, choose **Add custom connector**, and enter `https://your-name.your-tailnet.ts.net/mcp`.
@@ -238,7 +237,7 @@ Only the owner token can approve a sign-in. Use [`install-service`](#always-on) 
 
 </details>
 
-Other clients (Windsurf, Cline): `npx -y wamcp config --client windsurf` or `--client cline` prints the block.
+Other clients (Windsurf, Cline): `npx -y wamcp-server config --client windsurf` or `--client cline` prints the block.
 
 ## Always on?
 
@@ -247,10 +246,10 @@ WhatsApp needs a live connection, so it only runs while a machine of yours is on
 To keep the server running in the background on that machine:
 
 ```sh
-npx -y wamcp install-service
+npx -y wamcp-server install-service
 ```
 
-This installs a LaunchAgent on macOS, a systemd user unit on Linux, or a per-user scheduled task on Windows, started at login and restarted after a failure. It runs the HTTP server (for claude.ai). Add `--dry-run` to see what would be written without touching anything. `npx -y wamcp status` shows the service state and the connector URL. Remove it with `npx -y wamcp uninstall-service`.
+This installs a LaunchAgent on macOS, a systemd user unit on Linux, or a per-user scheduled task on Windows, started at login and restarted after a failure. It runs the HTTP server (for claude.ai). Add `--dry-run` to see what would be written without touching anything. `npx -y wamcp-server status` shows the service state and the connector URL. Remove it with `npx -y wamcp-server uninstall-service`.
 
 If you already run your own server, a Docker image is provided for personal self-hosting: `docker compose run --rm wamcp link && docker compose up -d` (copy `.env.example` to `.env` and set `WAMCP_PUBLIC_URL` first).
 
@@ -268,7 +267,7 @@ If you already run your own server, a Docker image is provided for personal self
 | `owner-token` | HTTP mode only: the token that approves sign-ins. Never written to service files, never logged. |
 | `media/` | Media you asked to download. |
 
-Keep this folder out of backups and sync services you do not control. `npx -y wamcp logout` unlinks the device from WhatsApp and erases the session; delete the data folder to remove everything else.
+Keep this folder out of backups and sync services you do not control. `npx -y wamcp-server logout` unlinks the device from WhatsApp and erases the session; delete the data folder to remove everything else.
 
 **Read-only mode.** `WAMCP_READ_ONLY=1` (or `serve --read-only`) removes every tool that sends or marks as read. The model cannot send even if it is told to.
 
@@ -283,7 +282,7 @@ Keep this folder out of backups and sync services you do not control. `npx -y wa
 ## CLI
 
 ```sh
-npx -y wamcp <command> [options]
+npx -y wamcp-server <command> [options]
 ```
 
 | Command | What it does |
@@ -305,15 +304,15 @@ npx -y wamcp <command> [options]
 Examples:
 
 ```sh
-npx -y wamcp serve --read-only                      # no sending tool at all
-npx -y wamcp serve --send-dir ~/Documents/outbox     # send_file may read only from here
-npx -y wamcp serve --http --public-url https://wa.example.com
-npx -y wamcp chats --query sam --limit 5 --json
-npx -y wamcp search "flat viewing" --chat Sam --limit 10
-npx -y wamcp messages "Family" --limit 30 --before 2026-12-01T00:00:00Z
-npx -y wamcp send "Sam" "Running late" --yes          # without --yes it only shows what would be sent
-npx -y wamcp config --client cursor
-npx -y wamcp install-service --dry-run
+npx -y wamcp-server serve --read-only                      # no sending tool at all
+npx -y wamcp-server serve --send-dir ~/Documents/outbox     # send_file may read only from here
+npx -y wamcp-server serve --http --public-url https://wa.example.com
+npx -y wamcp-server chats --query sam --limit 5 --json
+npx -y wamcp-server search "flat viewing" --chat Sam --limit 10
+npx -y wamcp-server messages "Family" --limit 30 --before 2026-12-01T00:00:00Z
+npx -y wamcp-server send "Sam" "Running late" --yes          # without --yes it only shows what would be sent
+npx -y wamcp-server config --client cursor
+npx -y wamcp-server install-service --dry-run
 ```
 
 `chats`, `search` and `messages` read the local database and never connect to WhatsApp. `send` connects, so it refuses to run while a server holds the session. Global option: `--data-dir <path>`.
@@ -335,19 +334,19 @@ Environment variables (all optional):
 
 ## Troubleshooting
 
-**"Client outdated" or error 405.** WhatsApp refuses connections from old protocol versions. On a 405, `wamcp` fetches the current version number and retries once. If it still fails, the bundled WhatsApp library (Baileys) is behind WhatsApp: update with `npx -y wamcp@latest`, or wait for a release that supports the new version.
+**"Client outdated" or error 405.** WhatsApp refuses connections from old protocol versions. On a 405, `wamcp` fetches the current version number and retries once. If it still fails, the bundled WhatsApp library (Baileys) is behind WhatsApp: update with `npx -y wamcp-server@latest`, or wait for a release that supports the new version.
 
 **Error 440, "connection replaced".** Two processes used the same WhatsApp session. Only one process can hold it, so `wamcp` takes a lock on the data folder and tells you which process holds it. Typical cause: the background service is running and you also started a stdio client. Stop one of them.
 
-**Logged out.** The session was revoked from the phone (Linked devices), or WhatsApp ended it. Run `npx -y wamcp link` and scan again.
+**Logged out.** The session was revoked from the phone (Linked devices), or WhatsApp ended it. Run `npx -y wamcp-server link` and scan again.
 
-**"Not linked" in the client.** The server started before you linked. Run `npx -y wamcp setup`, then restart your client.
+**"Not linked" in the client.** The server started before you linked. Run `npx -y wamcp-server setup`, then restart your client.
 
 **Media download fails with 403.** WhatsApp media links expire. `wamcp` asks your phone to upload the file again, once. If that fails, the media was deleted or is too old: ask the sender to send it again.
 
 **Voice message fails.** Ogg/Opus is sent as is; other formats need `ffmpeg` in your `PATH`.
 
-**Windows.** Use the `cmd /c npx` form in GUI clients (`npx -y wamcp config` prints it), and double the backslashes in JSON paths (`C:\\Users\\you`). `install-service` creates a per-user scheduled task and needs no administrator rights.
+**Windows.** Use the `cmd /c npx` form in GUI clients (`npx -y wamcp-server config` prints it), and double the backslashes in JSON paths (`C:\\Users\\you`). `install-service` creates a per-user scheduled task and needs no administrator rights.
 
 **Cursor does not list the tools.** Restart Cursor after editing `mcp.json`, and check Settings > MCP for the server's status. Tool schemas use plain types only.
 
@@ -371,7 +370,7 @@ Environment variables (all optional):
 Questions people type, answered short. Fixes for specific errors are in [Troubleshooting](#troubleshooting), above.
 
 ### How do I connect WhatsApp to Claude?
-Run `npx -y wamcp setup`, scan the QR code in WhatsApp (Settings > Linked devices > Link a device), then paste the printed block into your client's MCP config. For Claude Code it is one line: `claude mcp add wamcp -- npx -y wamcp serve`.
+Run `npx -y wamcp-server setup`, scan the QR code in WhatsApp (Settings > Linked devices > Link a device), then paste the printed block into your client's MCP config. For Claude Code it is one line: `claude mcp add wamcp -- npx -y wamcp-server serve`.
 
 ### Does it work with Claude Desktop, Claude Code, Cursor, ChatGPT, claude.ai?
 Claude Desktop, Claude Code, Cursor, VS Code and Codex run it locally over stdio. claude.ai uses the HTTP mode through a tunnel. ChatGPT accepts remote MCP servers as custom connectors over HTTPS, which the HTTP mode is built for, but it has not been tested with ChatGPT.
@@ -399,7 +398,7 @@ It installs with one `npx` command, fixes the problems listed below (405 errors,
 
 | | stars | last push | open issues | language | install steps | remote access | send | read-only mode |
 |---|---|---|---|---|---|---|---|---|
-| **this repo** | 0 (new) | not yet published | 0 | TypeScript (Baileys) | 1 command: `npx -y wamcp setup` | HTTP with OAuth, behind your tunnel | yes, confirmed by the client, rate limited | yes |
+| **this repo** | 0 (new) | [npm: wamcp-server](https://www.npmjs.com/package/wamcp-server) | 0 | TypeScript (Baileys) | 1 command: `npx -y wamcp-server setup` | HTTP with OAuth, behind your tunnel | yes, confirmed by the client, rate limited | yes |
 | lharries/whatsapp-mcp | 7,070 | 2025-07-13 | 94 issues + 189 pull requests (283 items) | Go + Python | Go, Python and CGO toolchain | n/c | n/c | n/c |
 | verygoodplugins/whatsapp-mcp | 390 | 2026-12-04 | 41 | Go + Python | n/c | HTTP possible | n/c | n/c |
 | finereli/whatsapp-mcp | 430 | 2026-12-15 | n/c | n/c (Baileys) | n/c | hosted, or self-hosted with Cloudflare or Docker | no (read-only) | read-only by design |

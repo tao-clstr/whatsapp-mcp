@@ -1,6 +1,6 @@
 # whatsapp-mcp (CLI: wamcp)
 
-> Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client. A local MCP server for your own WhatsApp account: search chats, read messages, download media and, with confirmation, send messages. It runs on the user's machine (Node.js 22.13 or newer, installed with `npx -y wamcp setup`); nothing is hosted and the WhatsApp session never leaves the machine. It is an unofficial client: linking by QR code can violate WhatsApp's Terms of Service and bans have been reported.
+> Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client. A local MCP server for your own WhatsApp account: search chats, read messages, download media and, with confirmation, send messages. It runs on the user's machine (Node.js 22.13 or newer, installed with `npx -y wamcp-server setup`); nothing is hosted and the WhatsApp session never leaves the machine. It is an unofficial client: linking by QR code can violate WhatsApp's Terms of Service and bans have been reported.
 
 ## Start here
 
@@ -17,7 +17,7 @@
 ## Machine-readable
 
 - [server.json](https://raw.githubusercontent.com/tao-clstr/whatsapp-mcp/main/server.json): entry for the official MCP registry, with every environment variable.
-- [package.json](https://raw.githubusercontent.com/tao-clstr/whatsapp-mcp/main/package.json): npm package `wamcp`, binary `wamcp`.
+- [package.json](https://raw.githubusercontent.com/tao-clstr/whatsapp-mcp/main/package.json): npm package `wamcp-server`, binary `wamcp`.
 
 ## Optional
 

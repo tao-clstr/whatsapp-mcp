@@ -1,0 +1,25 @@
+name: Release
+# Runs when a version tag (v*) is pushed: publishes the npm package with provenance.
+# Trusted Publishing (OIDC): no npm token is stored in this repository.
+# The trusted publisher is declared on npmjs.com (package settings): repo tao-clstr/whatsapp-mcp, workflow release.yml.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish --provenance --access public
