@@ -20,7 +20,10 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt",
+    "AGENTS.md",
+    "server.json"
   ],
   "engines": {
     "node": ">=22.13"
