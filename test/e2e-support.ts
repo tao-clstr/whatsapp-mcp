@@ -567,8 +567,8 @@ export async function startHttpCli(opts: { dir: string; guard: Guard; dataDir: s
   const [, base] = await proc.waitFor('stderr', /Listening on (http:\/\/\S+)/);
   const [, mcpUrl] = await proc.waitFor('stderr', /Connector URL to paste in claude\.ai: (\S+)/);
   const tokenFile = path.join(opts.dataDir, 'owner-token');
-  const shown = /Owner token \(shown once\): (\S+)/.exec(proc.stderr())?.[1];
-  const ownerToken = shown ?? readFileSync(tokenFile, 'utf8').trim();
+  // The token file is written before the server listens; the "shown once" line comes later and may not be flushed yet.
+  const ownerToken = readFileSync(tokenFile, 'utf8').trim();
   return { proc, base: base as string, mcpUrl: mcpUrl as string, ownerToken, port: Number(new URL(base as string).port) };
 }
 

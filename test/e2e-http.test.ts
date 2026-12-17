@@ -90,13 +90,16 @@ describe('compiled CLI: serve --http --fake --port 0', () => {
     expect(cli.port).toBeGreaterThan(0);
     expect(cli.base).toBe(`http://127.0.0.1:${cli.port}`);
     expect(cli.mcpUrl).toBe(`${cli.base}/mcp`);
+    await cli.proc.waitFor('stderr', /Owner token \(shown once\)/);
     const stderr = cli.proc.stderr();
     expect(stderr).toContain(`Listening on ${cli.base}`);
     expect(stderr).toMatch(/No public URL set: .* only works locally/);
-    expect(stderr).toMatch(/Owner token \(shown once\): \S{20,}/);
+    const shown = /Owner token \(shown once\): (\S{20,})/.exec(stderr)?.[1];
+    expect(shown).toBeDefined();
     expect(cli.proc.stdout()).toBe('');
     const tokenFile = path.join(dataDir, 'owner-token');
-    expect(readFileSync(tokenFile, 'utf8').trim()).toBe(cli.ownerToken);
+    expect(readFileSync(tokenFile, 'utf8').trim()).toBe(shown);
+    expect(cli.ownerToken).toBe(shown);
     if (process.platform !== 'win32') expect(statSync(tokenFile).mode & 0o777).toBe(0o600);
   });
 
