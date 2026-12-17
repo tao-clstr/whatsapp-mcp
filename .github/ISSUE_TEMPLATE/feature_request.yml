@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project runs on your own machine and never hosts anyone's WhatsApp session. Requests that need a shared or hosted service will not be accepted. Never paste tokens, phone numbers or message content.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client you use
+      options: [Claude Desktop, Claude Code, claude.ai (custom connector), Cursor, VS Code, Windsurf, Cline, Other]
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [stdio, HTTP, Both]

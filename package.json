@@ -1,0 +1,62 @@
+{
+  "name": "wamcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.OWNER/wamcp",
+  "description": "Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client: search chats, read and send messages. Runs on your own machine; your messages never leave it.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "wamcp": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "whatsapp",
+    "whatsapp-mcp",
+    "whatsapp-mcp-server",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "cursor",
+    "chatgpt",
+    "baileys",
+    "ai-agent",
+    "local-first"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "baileys": "^7.2.3",
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

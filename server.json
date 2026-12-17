@@ -1,0 +1,90 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.OWNER/wamcp",
+  "title": "wamcp",
+  "description": "Connect WhatsApp to Claude and any MCP client: search, read, send. Runs on your machine.",
+  "websiteUrl": "https://github.com/OWNER/wamcp",
+  "repository": {
+    "url": "https://github.com/OWNER/wamcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "wamcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "WAMCP_DATA_DIR",
+          "description": "Where the WhatsApp session, the message database and the owner token are stored. Default: ~/.wamcp",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_READ_ONLY",
+          "description": "Set to 1 to disable every tool that sends or marks messages as read.",
+          "format": "boolean",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_SEND_DIR",
+          "description": "Folder that send_file and send_voice_message may read from. Unset: sending from a path is disabled.",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_MAX_SENDS_PER_MINUTE",
+          "description": "Send limit per minute across all sending tools. Default: 10",
+          "format": "number",
+          "default": "10",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_MEDIA_DIR",
+          "description": "Where downloaded media is written. Default: <data dir>/media",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_PUBLIC_URL",
+          "description": "HTTP mode only (serve --http): public https URL of your tunnel, used as the OAuth issuer.",
+          "format": "string",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_OWNER_TOKEN",
+          "description": "HTTP mode only: owner token that approves OAuth sign-ins. Default: generated in <data dir>/owner-token.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "WAMCP_HOST",
+          "description": "HTTP mode only: bind address. Default: 127.0.0.1",
+          "format": "string",
+          "default": "127.0.0.1",
+          "isRequired": false
+        },
+        {
+          "name": "WAMCP_PORT",
+          "description": "HTTP mode only: port. Default: 3939",
+          "format": "number",
+          "default": "3939",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

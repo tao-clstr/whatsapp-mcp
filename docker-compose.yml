@@ -1,0 +1,28 @@
+# Optional. The normal way to use this project is `npx -y wamcp serve` on your own
+# computer. Use Docker only if you already own a machine that stays on and you
+# want the server to live there: it is still YOUR machine and YOUR WhatsApp account.
+#
+# Never share one deployment between several people: the WhatsApp session is the
+# key to the account, and the owner token is the only gate in front of it.
+#
+# The port is bound to 127.0.0.1 on purpose. To reach it from claude.ai, put a
+# tunnel or a TLS reverse proxy that you control in front of it (docs/tunnels.md);
+# never publish the port on the open internet.
+#
+# Setup: copy .env.example to .env and set WAMCP_PUBLIC_URL to your HTTPS URL.
+services:
+  wamcp:
+    build: .
+    image: wamcp:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WAMCP_DATA_DIR: /data
+      WAMCP_PORT: "3939"
+    ports:
+      - "127.0.0.1:3939:3939"
+    volumes:
+      - wamcp-data:/data
+
+volumes:
+  wamcp-data:

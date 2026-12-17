@@ -1,0 +1,27 @@
+# wamcp
+
+> Connect WhatsApp to Claude, Cursor, ChatGPT and any MCP client. A local MCP server for your own WhatsApp account: search chats, read messages, download media and, with confirmation, send messages. It runs on the user's machine (Node.js 22.13 or newer, installed with `npx -y wamcp setup`); nothing is hosted and the WhatsApp session never leaves the machine. It is an unofficial client: linking by QR code can violate WhatsApp's Terms of Service and bans have been reported.
+
+Replace OWNER with the GitHub owner of the repository.
+
+## Start here
+
+- [README](https://raw.githubusercontent.com/OWNER/wamcp/main/README.md): quick start, the 14 tools, configuration for each client, security and privacy, CLI, FAQ.
+- [AGENTS.md](https://raw.githubusercontent.com/OWNER/wamcp/main/AGENTS.md): exact install commands per client, how to verify the install, and the rules an agent must follow.
+
+## Docs
+
+- [Tunnels for claude.ai](https://raw.githubusercontent.com/OWNER/wamcp/main/docs/tunnels.md): Tailscale Funnel, Cloudflare named tunnel and ngrok, with costs and limits.
+- [Security policy](https://raw.githubusercontent.com/OWNER/wamcp/main/SECURITY.md): threat model and how to report a vulnerability.
+- [Contributing](https://raw.githubusercontent.com/OWNER/wamcp/main/CONTRIBUTING.md): setup, scripts, tests (no test touches a real WhatsApp account).
+- [Changelog](https://raw.githubusercontent.com/OWNER/wamcp/main/CHANGELOG.md)
+
+## Machine-readable
+
+- [server.json](https://raw.githubusercontent.com/OWNER/wamcp/main/server.json): entry for the official MCP registry, with every environment variable.
+- [package.json](https://raw.githubusercontent.com/OWNER/wamcp/main/package.json): npm package `wamcp`, binary `wamcp`.
+
+## Optional
+
+- [Tool definitions](https://raw.githubusercontent.com/OWNER/wamcp/main/src/tools/read.ts): read tools; `live.ts`, `media-tool.ts` and `write.ts` in the same folder hold the live, media and sending tools.
+- [Shared types](https://raw.githubusercontent.com/OWNER/wamcp/main/src/types.ts): the contract between the WhatsApp layer, the store and the tools.
